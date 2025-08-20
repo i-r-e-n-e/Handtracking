@@ -15,26 +15,29 @@ struct HandTrackingApp: App {
     
     var body: some Scene {
         WindowGroup {
-            if avPlayerViewModel.isPlaying {
-                AVPlayerView(viewModel: avPlayerViewModel)
-            } else {
-                ContentView()
-                    .environment(appModel)
-            }
+            ContentView()
+//            if avPlayerViewModel.isPlaying {
+//                AVPlayerView(viewModel: avPlayerViewModel)
+//            } else {
+//                ContentView()
+//                    .environment(appModel)
+//            }
         }
-        
-        ImmersiveSpace(id: appModel.immersiveSpaceID) {
-            ImmersiveView()
-                .environment(appModel)
-                .onAppear {
-                    appModel.immersiveSpaceState = .open
-                    avPlayerViewModel.play()
-                }
-                .onDisappear {
-                    appModel.immersiveSpaceState = .closed
-                    avPlayerViewModel.reset()
-                }
+        ImmersiveSpace(id: "StackingSpace") {
+            StackingView()
         }
-        .immersionStyle(selection: .constant(.full), in: .full)
+//        ImmersiveSpace(id: appModel.immersiveSpaceID) {
+//            ImmersiveView()
+//                .environment(appModel)
+//                .onAppear {
+//                    appModel.immersiveSpaceState = .open
+//                    avPlayerViewModel.play()
+//                }
+//                .onDisappear {
+//                    appModel.immersiveSpaceState = .closed
+//                    avPlayerViewModel.reset()
+//                }
+//        }
+//        .immersionStyle(selection: .constant(.full), in: .full)
     }
 }
